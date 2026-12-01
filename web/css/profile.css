@@ -1,0 +1,307 @@
+/* =========================================================
+   Student Profile System — Warm Cream, Chocolate & Soft Blue
+   File: css/profile.css
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Core Palette */
+    --cream-bg: #FAF6F0;
+    --cream-surface: #FFFDF9;
+    --cream-subtle: #F3ECE2;
+    --cream-border: #E6DDD0;
+
+    --chocolate: #4A3525;
+    --chocolate-dark: #2F2015;
+    --chocolate-muted: #7C6858;
+    --chocolate-light: #EFE7DD;
+
+    --soft-blue: #5B8FB9;
+    --soft-blue-dark: #3B6E98;
+    --soft-blue-light: #E6F0F8;
+
+    --danger-terracotta: #B44C3E;
+    --danger-bg: #FDF2EE;
+    --success-sage: #2E6F40;
+    --success-bg: #EEF7F0;
+
+    /* Shadows & Radii */
+    --shadow-sm: 0 2px 8px rgba(47, 32, 21, 0.05);
+    --shadow-md: 0 8px 24px rgba(47, 32, 21, 0.08);
+    --radius-card: 16px;
+    --radius-input: 10px;
+}
+
+/* Base Layout */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--cream-bg);
+    color: var(--chocolate-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar-custom {
+    background-color: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cream-border);
+    padding: 0.85rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--chocolate-dark) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    letter-spacing: -0.02em;
+}
+
+.brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--soft-blue), var(--chocolate));
+    display: inline-block;
+}
+
+.navbar-custom .nav-link {
+    color: var(--chocolate-muted);
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 0.45rem 0.95rem !important;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--chocolate-dark);
+    background-color: var(--cream-subtle);
+}
+
+.navbar-custom .nav-link.active {
+    color: var(--soft-blue-dark);
+    background-color: var(--soft-blue-light);
+    font-weight: 600;
+}
+
+/* Typography */
+.page-title {
+    font-weight: 700;
+    color: var(--chocolate-dark);
+    letter-spacing: -0.02em;
+}
+
+/* Cards */
+.card-custom {
+    background-color: var(--cream-surface);
+    border: 1px solid var(--cream-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.card-header-custom {
+    background: linear-gradient(135deg, var(--soft-blue-light) 0%, var(--cream-surface) 100%);
+    border-bottom: 1px solid var(--cream-border);
+    padding: 1.4rem 1.75rem;
+}
+
+.card-header-custom h4,
+.card-header-custom h5 {
+    font-weight: 700;
+    color: var(--chocolate-dark);
+    margin-bottom: 0.15rem;
+}
+
+/* Form Controls */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--chocolate);
+    margin-bottom: 0.4rem;
+}
+
+.form-control {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--cream-border);
+    border-radius: var(--radius-input);
+    color: var(--chocolate-dark);
+    padding: 0.62rem 0.9rem;
+    font-size: 0.94rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: #B2A396;
+}
+
+.form-control:focus {
+    background-color: #FFFFFF;
+    border-color: var(--soft-blue);
+    box-shadow: 0 0 0 3.5px rgba(91, 143, 185, 0.18);
+    color: var(--chocolate-dark);
+}
+
+.form-control:disabled {
+    background-color: var(--cream-subtle);
+    color: var(--chocolate-muted);
+    border-color: var(--cream-border);
+}
+
+/* Buttons */
+.btn {
+    font-weight: 600;
+    border-radius: var(--radius-input);
+    padding: 0.55rem 1.15rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
+}
+
+.btn-soft-blue {
+    background-color: var(--soft-blue);
+    border-color: var(--soft-blue);
+    color: #FFFFFF;
+}
+
+.btn-soft-blue:hover,
+.btn-soft-blue:focus {
+    background-color: var(--soft-blue-dark);
+    border-color: var(--soft-blue-dark);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 110, 152, 0.25);
+}
+
+.btn-chocolate {
+    background-color: var(--chocolate);
+    border-color: var(--chocolate);
+    color: #FFFFFF;
+}
+
+.btn-chocolate:hover,
+.btn-chocolate:focus {
+    background-color: var(--chocolate-dark);
+    border-color: var(--chocolate-dark);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(47, 32, 21, 0.22);
+}
+
+.btn-outline-chocolate {
+    background-color: transparent;
+    border: 1.5px solid var(--cream-border);
+    color: var(--chocolate);
+}
+
+.btn-outline-chocolate:hover,
+.btn-outline-chocolate:focus {
+    background-color: var(--chocolate-light);
+    border-color: var(--chocolate);
+    color: var(--chocolate-dark);
+}
+
+/* Tables (viewProfile.jsp & search.jsp) */
+.table-custom {
+    --bs-table-bg: transparent;
+    color: var(--chocolate-dark);
+}
+
+.table-custom thead th {
+    background-color: var(--cream-subtle);
+    color: var(--chocolate-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--cream-border);
+    padding: 0.9rem 1.25rem;
+}
+
+.table-custom tbody td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--cream-border);
+    vertical-align: middle;
+}
+
+.table-custom tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-custom tbody tr:hover {
+    background-color: rgba(243, 236, 226, 0.45);
+}
+
+/* Avatar Circle & Programme Badge */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--soft-blue-light), #D4E5F4);
+    color: var(--soft-blue-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(91, 143, 185, 0.25);
+}
+
+.badge-programme {
+    display: inline-block;
+    background-color: var(--chocolate-light);
+    color: var(--chocolate);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Delete Confirmation Box (delete.jsp) */
+.detail-box {
+    background-color: var(--cream-subtle);
+    border: 1px solid var(--cream-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--chocolate-muted);
+}
+
+/* Custom Alerts */
+.alert-cream-success {
+    background-color: var(--success-bg);
+    border: 1px solid #C5E2CC;
+    color: var(--success-sage);
+    padding: 0.85rem 1.15rem;
+    border-radius: var(--radius-input);
+    font-size: 0.9rem;
+}
+
+.alert-cream-warning {
+    background-color: var(--danger-bg);
+    border: 1px solid #F1CFC5;
+    color: var(--danger-terracotta);
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius-input);
+    font-size: 0.92rem;
+}
