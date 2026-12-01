@@ -2,7 +2,6 @@
 
 **Student Name:** Elystela Chrysie Sinail  
 **Student ID:** 2026125193
-
 **Class:** CS2404C
 
 ## Project Description
