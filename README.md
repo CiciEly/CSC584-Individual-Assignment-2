@@ -28,8 +28,8 @@ The system is developed using HTML, Java Servlet, JavaBean, JSP, JDBC, and MySQL
 - Apache Tomcat
 
 ## Database Information
-- **Database Name:** StudentProfilesDB
-- **Table Name:** Profile
+**Database Name:** StudentProfilesDB
+**Table Name:** Profile
 The database stores the following information:
 - Student ID
 - Name
