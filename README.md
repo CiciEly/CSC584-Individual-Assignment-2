@@ -29,7 +29,9 @@ The system is developed using HTML, Java Servlet, JavaBean, JSP, JDBC, and MySQL
 
 ## Database Information
 **Database Name:** StudentProfilesDB
+
 **Table Name:** Profile
+
 The database stores the following information:
 - Student ID
 - Name
