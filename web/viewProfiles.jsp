@@ -1,4 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.net.URLEncoder"%>
 <%@page import="java.util.List"%>
 <%@page import="Profile.bean.ProfileBean"%>
 <!DOCTYPE html>
@@ -57,18 +58,20 @@
                         <%
                             if (list != null && !list.isEmpty()) {
                                 for (ProfileBean p : list) {
+                                    String rawId = p.getStudentID() != null ? p.getStudentID() : "";
+                                    String encodedId = URLEncoder.encode(rawId, "UTF-8");
                                     String name = p.getName() != null ? p.getName() : "?";
                                     String initial = !name.isEmpty() ? name.substring(0, 1).toUpperCase() : "?";
                         %>
                         <tr>
                             <td>
-                                <div class="d-flex align-items-center gap-3">
+                                <a href="viewDetail.jsp?studentID=<%= encodedId %>" class="text-decoration-none d-flex align-items-center gap-3">
                                     <div class="avatar-circle"><%= initial %></div>
                                     <div>
                                         <div class="fw-bold" style="color: var(--chocolate-dark);"><%= name %></div>
-                                        <div class="small" style="color: var(--chocolate-muted);">ID: <%= p.getStudentID() %></div>
+                                        <div class="small" style="color: var(--chocolate-muted);">ID: <%= rawId %></div>
                                     </div>
-                                </div>
+                                </a>
                             </td>
                             <td>
                                 <span class="badge-programme"><%= p.getProgramme() %></span>
@@ -86,8 +89,9 @@
                                 </div>
                             </td>
                             <td class="text-end text-nowrap">
-                                <a href="update.jsp?studentID=<%= p.getStudentID() %>" class="btn btn-sm btn-outline-chocolate me-1">Edit</a>
-                                <a href="delete.jsp?studentID=<%= p.getStudentID() %>" class="btn btn-sm btn-chocolate">Delete</a>
+                                <a href="viewDetail.jsp?studentID=<%= encodedId %>" class="btn btn-sm btn-soft-blue me-1">View</a>
+                                <a href="update.jsp?studentID=<%= encodedId %>" class="btn btn-sm btn-outline-chocolate me-1">Edit</a>
+                                <a href="delete.jsp?studentID=<%= encodedId %>" class="btn btn-sm btn-chocolate">Delete</a>
                             </td>
                         </tr>
                         <%
